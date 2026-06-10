@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>London 🌸 Ari Trip</title>
+
+  <!-- Typographies -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ============================
+       VARIABLES DE COULEURS
+       Inspirées de l'album Eternal Sunshine (tons dorés, crème, rose poudré)
+    ============================ */
+    :root {
+      --creme:    #f9f3e8;
+      --dore:     #d4a84b;
+      --rose:     #e8b4b8;
+      --brun:     #3b2a1a;
+      --blanc:    #fffdf7;
+      --gris:     #8a7a6a;
+    }
+
+    /* ============================
+       RESET & BASE
+    ============================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--creme);
+      color: var(--brun);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ============================
+       EN-TÊTE (HERO)
+    ============================ */
+    header {
+      /* Fond dégradé soleil doré → rose poudré */
+      background: linear-gradient(160deg, #f0c97a 0%, #e8b4b8 50%, #c9a0dc 100%);
+      text-align: center;
+      padding: 80px 20px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Cercles décoratifs flous — ambiance Eternal Sunshine */
+    header::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      top: -120px;
+      left: -100px;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      bottom: -80px;
+      right: -60px;
+    }
+
+    /* Petite étiquette au-dessus du titre */
+    .header-tag {
+      font-size: 0.8rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--brun);
+      opacity: 0.7;
+      margin-bottom: 14px;
+    }
+
+    /* Grand titre principal */
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.6rem;
+      font-weight: 700;
+      color: var(--brun);
+      line-height: 1.15;
+    }
+
+    /* Sous-titre en italique */
+    header p.subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--brun);
+      opacity: 0.85;
+      margin-top: 14px;
+    }
+
+    /* Ligne dorée décorative */
+    .divider {
+      width: 80px;
+      height: 3px;
+      background: var(--dore);
+      margin: 30px auto;
+      border-radius: 2px;
+    }
+
+    /* ============================
+       CITATION D'ALBUM (LYRICS MOOD)
+    ============================ */
+    .lyrics-banner {
+      background-color: var(--brun);
+      color: var(--creme);
+      text-align: center;
+      padding: 28px 20px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    /* ============================
+       SECTION GÉNÉRIQUE
+    ============================ */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    /* Titre de chaque section */
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--brun);
+      margin-bottom: 8px;
+    }
+
+    /* Sous-ligne dorée sous les titres de section */
+    section h2::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: var(--dore);
+      margin-top: 10px;
+      border-radius: 2px;
+    }
+
+    section p.intro {
+      color: var(--gris);
+      font-size: 0.95rem;
+      margin: 16px 0 36px;
+    }
+
+    /* ============================
+       GRILLE DE CARTES
+    ============================ */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    /* Carte individuelle */
+    .card {
+      background: var(--blanc);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 4px 20px rgba(59,42,26,0.08);
+      border-left: 4px solid var(--dore);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Légère élévation au survol */
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(59,42,26,0.13);
+    }
+
+    /* Emoji/icône en haut de la carte */
+    .card .icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--brun);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--gris);
+    }
+
+    /* ============================
+       PLANNING JOUR PAR JOUR
+    ============================ */
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    /* Ligne verticale de la timeline */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--dore), var(--rose));
+      border-radius: 2px;
+    }
+
+    /* Un créneau horaire */
+    .timeline-item {
+      position: relative;
+      margin-bottom: 32px;
+    }
+
+    /* Rond doré sur la ligne */
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -26px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      background: var(--dore);
+      border-radius: 50%;
+      border: 2px solid var(--blanc);
+    }
+
+    /* Heure affichée */
+    .timeline-item .time {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--dore);
+      margin-bottom: 4px;
+    }
+
+    .timeline-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--brun);
+      margin-bottom: 4px;
+    }
+
+    .timeline-item p {
+      font-size: 0.88rem;
+      color: var(--gris);
+    }
+
+    /* ============================
+       SETLIST
+    ============================ */
+    /* Fond sombre pour la setlist — ambiance concert */
+    .setlist-section {
+      background: var(--brun);
+      color: var(--creme);
+      padding: 60px 0;
+    }
+
+    .setlist-section section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .setlist-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--creme);
+      margin-bottom: 8px;
+    }
+
+    .setlist-section h2::after {
+      background: var(--rose);
+    }
+
+    .setlist-section p.intro {
+      color: rgba(249,243,232,0.6);
+    }
+
+    /* Liste de chansons numérotées */
+    .setlist {
+      list-style: none;
+      counter-reset: song-counter; /* compteur CSS auto */
+    }
+
+    /* Chaque chanson */
+    .setlist li {
+      counter-increment: song-counter;
+      display: flex;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(249,243,232,0.1);
+      font-size: 0.95rem;
+    }
+
+    /* Numéro automatique */
+    .setlist li::before {
+      content: counter(song-counter, decimal-leading-zero);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      color: var(--dore);
+      min-width: 36px;
+      opacity: 0.8;
+    }
+
+    /* Nom de la chanson */
+    .setlist li .song-name {
+      flex: 1;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    /* Badge "hit" */
+    .setlist li .badge {
+      font-size: 0.7rem;
+      background: var(--rose);
+      color: var(--brun);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    /* ============================
+       SECTION BUDGET
+    ============================ */
+    /* Ligne de coût */
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px dashed rgba(59,42,26,0.15);
+      font-size: 0.92rem;
+    }
+
+    .budget-row .label {
+      color: var(--gris);
+    }
+
+    .budget-row .amount {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--brun);
+      font-size: 1rem;
+    }
+
+    /* Total mis en valeur */
+    .budget-total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      padding: 18px 20px;
+      background: var(--brun);
+      color: var(--creme);
+      border-radius: 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+    }
+
+    /* ============================
+       FOOTER
+    ============================ */
+    footer {
+      background: linear-gradient(135deg, #f0c97a, #e8b4b8);
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    footer p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--brun);
+      margin-bottom: 8px;
+    }
+
+    footer small {
+      font-size: 0.8rem;
+      color: var(--brun);
+      opacity: 0.6;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ============================
+       BOUTONS CTA (Call To Action)
+    ============================ */
+
+    /* Conteneur des deux boutons */
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap; /* passe à la ligne sur mobile */
+      margin-top: 30px;
+    }
+
+    /* Style de base commun aux deux boutons */
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 50px; /* bords très arrondis = style pill */
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-decoration: none; /* enlève le soulignement des liens */
+      text-transform: uppercase;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    /* Légère animation au survol */
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(59,42,26,0.2);
+    }
+
+    /* Bouton principal — fond sombre */
+    .btn-primary {
+      background-color: var(--brun);
+      color: var(--creme);
+      border: 2px solid var(--brun);
+    }
+
+    /* Bouton secondaire — contour doré */
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--brun);
+      border: 2px solid var(--brun);
+    }
+
+    /* ============================
+       SECTION VISUELLE / AMBIANCE
+    ============================ */
+
+    /* Conteneur de la double illustration */
+    .visual-section {
+      display: flex;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      align-items: stretch;
+    }
+
+    /* Chaque panneau décoratif */
+    .visual-card {
+      flex: 1;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      min-height: 280px;
+      display: flex;
+      align-items: flex-end;
+      padding: 28px;
+    }
+
+    /* Premier visuel : ambiance scène / lumières */
+    .visual-card.scene {
+      background: linear-gradient(160deg, #1a0a2e 0%, #4a1a6e 50%, #d4a84b 100%);
+    }
+
+    /* Étoiles décoratives en CSS dans la carte scène */
+    .visual-card.scene::before {
+      content: '✦ ✧ ✦ ✧ ✦';
+      position: absolute;
+      top: 24px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 12px;
+    }
+
+    /* Grand texte décoratif au centre de la carte */
+    .visual-card.scene::after {
+      content: '🎤';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      font-size: 5rem;
+      opacity: 0.8;
+    }
+
+    /* Second visuel : ambiance ville / Londres */
+    .visual-card.city {
+      background: linear-gradient(160deg, #e8b4b8 0%, #f0c97a 60%, #fff8e8 100%);
+    }
+
+    /* Tour de Londres décorative en CSS */
+    .visual-card.city::after {
+      content: '🌸';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      font-size: 5rem;
+      opacity: 0.8;
+    }
+
+    /* Texte sur chaque visuel */
+    .visual-card .caption {
+      position: relative; /* au-dessus du ::after */
+      z-index: 1;
+    }
+
+    .visual-card.scene .caption h3,
+    .visual-card.scene .caption p {
+      color: var(--creme);
+    }
+
+    .visual-card.city .caption h3,
+    .visual-card.city .caption p {
+      color: var(--brun);
+    }
+
+    .visual-card .caption h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .visual-card .caption p {
+      font-size: 0.82rem;
+      opacity: 0.8;
+    }
+
+    /* Sur mobile : les visuels s'empilent */
+    @media (max-width: 600px) {
+      .visual-section {
+        flex-direction: column;
+      }
+      .visual-card {
+        min-height: 200px;
+      }
+    }
+
+    /* ============================
+       SÉPARATEURS DE SECTIONS
+    ============================ */
+    .section-sep {
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--dore), transparent);
+      opacity: 0.4;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==============================
+       EN-TÊTE
+  ============================== -->
+  <header>
+    <p class="header-tag">✈️ Août 2025 · 2 jours · Londres</p>
+    <h1>eternal sunshine<br/>in London 🌸</h1>
+    <p class="subtitle">Ton guide pour vivre le concert d'Ariana Grande à fond</p>
+    <div class="divider"></div>
+    <p style="font-size:0.9rem; color:var(--brun); opacity:0.7;">
+      Deux jours parfaits · O2 Arena · Eternal Sunshine Tour
+    </p>
+
+    <!-- Boutons d'action principaux -->
+    <div class="cta-buttons">
+
+      <!-- Lien vers Ticketmaster UK pour acheter sa place -->
+      <a href="https://www.ticketmaster.co.uk/ariana-grande-tickets/artist/806431"
+         target="_blank"
+         class="btn btn-primary">
+        🎟️ Prendre son billet
+      </a>
+
+      <!-- Lien vers la boutique officielle merch d'Ariana -->
+      <a href="https://shop.arianagrande.com"
+         target="_blank"
+         class="btn btn-secondary">
+        🛍️ Boutique officielle
+      </a>
+
+    </div>
+  </header>
+
+  <!-- Citation mood album -->
+  <div class="lyrics-banner">
+    ✨ "I found the light, I found the love, I found the world in you" — Ariana Grande ✨
+  </div>
+
+
+  <!-- ==============================
+       VISUELS DÉCORATIFS (ambiance)
+  ============================== -->
+  <div class="visual-section">
+
+    <!-- Panneau 1 : ambiance concert, scène et lumières -->
+    <div class="visual-card scene">
+      <div class="caption">
+        <h3>O2 Arena, Londres</h3>
+        <p>Eternal Sunshine Tour · Août 2025</p>
+      </div>
+    </div>
+
+    <!-- Panneau 2 : ambiance Londres ensoleillé -->
+    <div class="visual-card city">
+      <div class="caption">
+        <h3>London is calling 🌸</h3>
+        <p>2 jours dans la capitale britannique</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- ==============================
+       CONSEILS PRATIQUES
+  ============================== -->
+  <section>
+    <h2>Les essentiels avant de partir</h2>
+    <p class="intro">Tout ce qu'il faut cocher avant de prendre l'avion ☑️</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="icon">🛂</div>
+        <h3>Passeport & entrée</h3>
+        <p>Depuis le Brexit, il faut un <strong>passeport valide</strong> pour entrer au Royaume-Uni (carte d'identité refusée). Vérifie la validité au moins 6 mois avant.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">💷</div>
+        <h3>Monnaie : la Livre Sterling</h3>
+        <p>La livre (£) est différente de l'euro. 1 £ ≈ 1,18 €. Préfère une carte Revolut ou Wise pour éviter les frais bancaires.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📱</div>
+        <h3>Roaming & data</h3>
+        <p>Vérifie ton forfait mobile : certains opérateurs facturent hors UE. Achète une eSIM locale ou active l'option international.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎟️</div>
+        <h3>Billet de concert</h3>
+        <p>Achète sur <strong>Ticketmaster UK</strong> officiel uniquement. Méfie-toi des revendeurs. Télécharge le billet en PDF offline.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🏨</div>
+        <h3>Hébergement</h3>
+        <p>Reste dans les quartiers <strong>Greenwich, Canary Wharf ou Stratford</strong> — proches de l'O2 Arena et moins chers que le centre.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🌂</div>
+        <h3>Météo en août</h3>
+        <p>Août est doux (18–25°C) mais il pleut souvent. Prends un coupe-vent léger et des baskets imperméables.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-sep"></div>
+
+
+  <!-- ==============================
+       PLANNING JOUR 1
+  ============================== -->
+  <section>
+    <h2>☀️ Jour 1 — Arrivée & découverte</h2>
+    <p class="intro">Pose tes bagages et plonge dans l'énergie londonienne</p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <p class="time">09:00</p>
+        <h3>Atterrissage à Gatwick ou Heathrow</h3>
+        <p>Prends le <strong>Gatwick Express</strong> ou l'<strong>Elizabeth Line</strong> pour rejoindre le centre. Compter 30–50 min.</p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="time">11:30</p>
+        <h3>Check-in à l'hôtel & lunch</h3>
+        <p>Dépose tes affaires. Mange dans un café local — essaie un <em>full English breakfast</em> si c'est encore l'heure !</p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="time">13:00</p>
+        <h3>Camden Market</h3>
+        <p>Marché trendy et alternatif, plein de street food du monde entier et de friperies. Ambiance unique, budget street food ~£8-12.</p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="time">15:30</p>
+        <h3>Promenade à Primrose Hill</h3>
+        <p>Vue panoramique sur tout Londres. Parfait pour des photos et pour se reposer avant la grosse soirée.</p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="time">17:30</p>
+        <h3>Dîner rapide à Soho</h3>
+        <p>Quartier animé avec plein de choix. <em>Dishoom</em> pour la cuisine indienne british, ou <em>Flat Iron</em> pour un steak abordable (~£15-20).</p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="time">21:00</p>
+        <h3>Repos & préparation mentale ✨</h3>
+        <p>Choisis ta tenue, charge ton téléphone, relis la setlist. Demain c'est le grand jour.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-sep"></div>
+
+
+  <!-- ==============================
+       PLANNING JOUR 2 — CONCERT
+  ============================== -->
+  <section>
+    <h2>🌙 Jour 2 — Le grand soir</h2>
+    <p class="intro">La journée avant le concert d'Ariana Grande à l'O2 Arena</p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <p class="time">10:00</p>
+        <h3>Balade à South Bank</h3>
+        <p>Le long de la Tamise : Tower Bridge, la Tate Modern, le Borough Market pour le petit-déj ou brunch.</p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="time">13:00</p>
+        <h3>Covent Garden & shopping</h3>
+        <p>Achète un souvenir, un merch Ariana ou flâne dans les galeries. Les artistes de rue sont incroyables ici.</p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="time">16:00</p>
+        <h3>Retour à l'hôtel — prépare ta tenue</h3>
+        <p>Repose-toi. Un concert ça dure longtemps, mets des <strong>chaussures confortables</strong> même si tu veux être stylé(e).</p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="time">17:30</p>
+        <h3>Départ vers l'O2 Arena</h3>
+        <p>Prends la <strong>Jubilee Line</strong> jusqu'à North Greenwich. Compte 40 min depuis le centre. Arrive tôt pour éviter la foule.</p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="time">19:00</p>
+        <h3>Entrée dans l'O2 Arena 🎤</h3>
+        <p>Sécurité, placement, ambiance. Accroche-toi — Ariana va tout déchirer.</p>
+      </div>
+
+      <div class="timeline-item">
+        <p class="time">20:30</p>
+        <h3>SHOW TIME ✨🌸</h3>
+        <p>Eternal Sunshine Tour. Profite de chaque seconde.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-sep"></div>
+
+
+  <!-- ==============================
+       SETLIST
+  ============================== -->
+  <div class="setlist-section">
+    <section>
+      <h2>La Setlist 🎵</h2>
+      <p class="intro" style="color:rgba(249,243,232,0.6); margin: 16px 0 36px;">
+        Setlist probable du Eternal Sunshine Tour (basée sur les dates précédentes)
+      </p>
+
+      <ul class="setlist">
+        <li>
+          <span class="song-name">the boy is mine</span>
+          <span class="badge">OPENER</span>
+        </li>
+        <li>
+          <span class="song-name">eternal sunshine</span>
+          <span class="badge">HIT</span>
+        </li>
+        <li>
+          <span class="song-name">yes, and?</span>
+          <span class="badge">HIT</span>
+        </li>
+        <li>
+          <span class="song-name">don't wanna break up again</span>
+        </li>
+        <li>
+          <span class="song-name">we can't be friends</span>
+          <span class="badge">HIT</span>
+        </li>
+        <li>
+          <span class="song-name">imperfect for you</span>
+        </li>
+        <li>
+          <span class="song-name">supernatural</span>
+        </li>
+        <li>
+          <span class="song-name">true story</span>
+        </li>
+        <li>
+          <span class="song-name">somewhere over the rainbow</span>
+        </li>
+        <li>
+          <span class="song-name">God is a woman</span>
+          <span class="badge">ANTHEM</span>
+        </li>
+        <li>
+          <span class="song-name">positions</span>
+          <span class="badge">HIT</span>
+        </li>
+        <li>
+          <span class="song-name">7 rings</span>
+          <span class="badge">ANTHEM</span>
+        </li>
+        <li>
+          <span class="song-name">problem</span>
+        </li>
+        <li>
+          <span class="song-name">into you</span>
+          <span class="badge">ANTHEM</span>
+        </li>
+        <li>
+          <span class="song-name">thank u, next</span>
+          <span class="badge">CLOSER</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+
+  <!-- ==============================
+       BUDGET ESTIMATIF
+  ============================== -->
+  <section>
+    <h2>💰 Budget estimatif (par personne)</h2>
+    <p class="intro">Pour 2 jours à Londres, voici une estimation raisonnable</p>
+
+    <div class="budget-row">
+      <span class="label">✈️ Vol aller-retour (Paris → Londres)</span>
+      <span class="amount">~80 – 150 €</span>
+    </div>
+    <div class="budget-row">
+      <span class="label">🏨 Hébergement 2 nuits</span>
+      <span class="amount">~80 – 150 €</span>
+    </div>
+    <div class="budget-row">
+      <span class="label">🎟️ Billet de concert</span>
+      <span class="amount">~80 – 200 €</span>
+    </div>
+    <div class="budget-row">
+      <span class="label">🍔 Repas (2 jours)</span>
+      <span class="amount">~60 – 90 €</span>
+    </div>
+    <div class="budget-row">
+      <span class="label">🚇 Transports (Oyster Card)</span>
+      <span class="amount">~20 – 35 €</span>
+    </div>
+    <div class="budget-row">
+      <span class="label">🛍️ Shopping & imprévus</span>
+      <span class="amount">~30 – 80 €</span>
+    </div>
+
+    <div class="budget-total">
+      <span>TOTAL ESTIMÉ</span>
+      <span>350 – 700 € 💛</span>
+    </div>
+
+  </section>
+
+  <div class="section-sep"></div>
+
+
+  <!-- ==============================
+       CONSEILS CONCERT
+  ============================== -->
+  <section>
+    <h2>🎤 Conseils pour le concert</h2>
+    <p class="intro">Pour vivre le meilleur soir de ta vie</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="icon">👟</div>
+        <h3>Chaussures confortables</h3>
+        <p>Tu vas rester debout 3h+. Même si tu veux un look stylé, tes pieds te remercieront.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🔇</div>
+        <h3>Bouchons d'oreilles</h3>
+        <p>À l'O2 Arena, le son est très fort. Les bouchons de musicien laissent entendre la musique sans abîmer les oreilles.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🔋</div>
+        <h3>Batterie externe</h3>
+        <p>Tu vas beaucoup filmer et photographier. Une batterie portable est indispensable.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">💧</div>
+        <h3>Eau & collation</h3>
+        <p>Les boissons sont chères dans les arenas. Mange bien avant d'entrer et tu peux garder une bouteille d'eau fermée.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🕐</div>
+        <h3>Arrive tôt</h3>
+        <p>1h30 avant l'ouverture pour passer la sécurité tranquillement et trouver ta place sans stress.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📵</div>
+        <h3>Profite vraiment</h3>
+        <p>Filme quelques moments, mais range aussi ton téléphone. Vivre le concert en vrai, c'est irremplaçable.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==============================
+       FOOTER
+  ============================== -->
+  <footer>
+    <p>"sunshine on my face, I'm finally okay" 🌸</p>
+    <small>Eternal Sunshine Tour · Londres · Août 2025</small>
+  </footer>
+
+</body>
+</html>
